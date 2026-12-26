@@ -1,0 +1,19 @@
+local checks, minimum margin (9216, 4)
+33 sites, least period 16
+preparation at saturation, minimum margin 4
+32 rings from saturation have the predicted triangular response
+return transient 1 configuration period 16 count period 16 peak counts [33, 32, 31, 30, 29, 28, 27, 26, 25, 26, 27, 28, 29, 30, 31, 32, 33]
+sites 5 period 2 winding per cycle 1/2 fewest varying lifted sites 2
+sites 9 period 4 winding per cycle 1/4 fewest varying lifted sites 4
+sites 13 period 6 winding per cycle 1/6 fewest varying lifted sites 6
+sites 17 period 8 winding per cycle 1/8 fewest varying lifted sites 8
+sites 21 period 10 winding per cycle 1/10 fewest varying lifted sites 10
+sites 33 period 16 winding per cycle 1/16 fewest varying lifted sites 16
+400 independently perturbed mixed rings checked in physical coordinates
+48 drive cycles checked at both reversals on the 33-site sample
+5460 typed ring words checked on both sweeps
+510 open-chain words checked
+least periods 2 through 64 by twos verified
+all encoded starts verified for m = 1,2,4,8
+18 invalid certificates rejected
+1600 unstructured half-sweeps matched

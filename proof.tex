@@ -1,0 +1,286 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Long magnetic periods in a ring of reciprocal hysterons},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}HYSTERESIS \quad / \quad RECIPROCAL RINGS}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+{\Huge\bfseries\color{ink}Long magnetic periods in a ring\\[3pt]of reciprocal hysterons\par}
+\medskip
+{\large Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST)}
+\par Equal contributions. Research note for review, 26 December 2026.
+
+\subt{A question about a scalar readout}
+After negative saturation, cycle a field between two fixed extremes. Read the total magnetization only at the positive extreme. How many repetitions of the drive can it take for the long-time waveform to repeat, per site in a nearest-neighbor ring?
+
+In the separated-threshold model below let $P_N$ be the largest eventual least period of this readout for $N$ sites. We ask for the exact value of
+\[
+ \Lambda=\limsup_{N\to\infty}P_N/N.
+\]
+Our bounds are
+\[
+ \boxed{\quad P_{4m+1}\ge 2m\quad(m\ge1),\qquad
+ P_N<\begin{cases}N&N\ \text{even},\\2N&N\ \text{odd}.\end{cases}\quad}
+\]
+In particular $1/2\le\Lambda\le2$. The upper bound also controls the configuration period. The construction attains a finer bound in terms of the number of sites that vary at a fixed phase.
+\begin{center}
+\includegraphics[width=.95\linewidth]{ring.png}
+\end{center}
+The construction uses only reciprocal inhibitory edges. The total number of active sites at the lower reversal is constant after preparation. Sampling there instead would miss the entire effect.
+
+\page{1 \quad A reproducible drive}
+Number the sites $i=0,\ldots,N-1$ cyclically, $N\ge3$. Write $s_i\in\{0,1\}$ for the physical state. Choose real offsets $u_i,d_i$ and a positive strength $w_i$ on edge $(i,i+1)$, used at both ends in both directions of the sweep.
+
+\subt{Half-sweep rule}
+Use $x=s$, $a=u$ on the rise and $x=1-s$, $a=d$ on the fall. Within one half, among sites with $x_i=0$ select the smallest current
+\[
+ h_i(x)=a_i+w_{i-1}x_{i-1}+w_i x_{i+1}.
+\]
+If it is negative, set $x_i=1$ and repeat. Stop when no eligible site remains. Complement the terminal vector to enter the next half. On each half separately require that the four possible local values per site be nonzero and that values at distinct sites be distinct. Duplicates at the same site are harmless.
+
+Start at the lower extreme with $s=0$. At successive upper extremes $j=0,1,\ldots$ record $C_j=\sum_i s_i$. The magnetization $2C_j-N$ has the same period. The finite deterministic return map eventually cycles. Its least period $p$ on the reached orbit is a multiple of the eventual least period of $C$. The latter takes values in a finite nonempty set as the parameters vary, so a maximum exists.
+
+\subt{Physical thresholds}
+Take $H_0$ larger than every possible $|h_i|$. With a quasistatic field cycled between $\pm H_0$, switch on at $U_i$ and off at $D_i$, where
+\begin{align*}
+ U_i&=H_0+u_i+w_{i-1}s_{i-1}+w_i s_{i+1},\\
+ D_i&=-H_0-d_i-w_{i-1}(1-s_{i-1})-w_i(1-s_{i+1}).
+\end{align*}
+All upper thresholds are positive and all lower thresholds negative. Both shift upwards with a neighboring physical one. Neighbor flips delay further switches in the sweep direction. The span $U_i-D_i=2H_0+u_i+d_i+w_{i-1}+w_i$ is independent of the state.
+
+The rising coordinate $H-H_0$ and the falling coordinate $-H-H_0$ each run from $-2H_0$ to zero. In these coordinates one obtains exactly the rule above. Starting far below all thresholds and rising to $-H_0$ gives the stated preparation. All fields and offsets can be rescaled together to fix $H_0$ at unity.
+
+\page{2 \quad A common order of local updates}
+For one half make a list of every possible negative local value together with its site, discarding duplicate pairs. Visit the list in increasing order. At $(t,i)$ update only
+\[
+ x_i\ \longleftarrow\ x_i\lor [h_i(x)\le t].
+\]
+Increasing a neighbor cannot lower a remaining threshold. Thus after processing an event all still inactive sites have thresholds strictly above that event. Indeed this holds initially with the sweep starting below the list. The first pending threshold cannot be skipped because it occurs on the list. At that time it is either increased by a previous event or acted upon. This proves agreement with successive minimum selection.
+
+\subt{Order in physical coordinates}
+Each update is increasing in its own input in the weak sense and decreasing in each neighbor, also weakly. Complementing all inputs and the output for the falling half preserves these signs. From now on work with physical bits, so there is no update at a change of coordinates.
+
+On an even ring complement the physical bits at odd sites. Every local update now preserves coordinatewise order, since each neighbor has opposite parity. On an odd ring first repeat the physical vector twice on a ring of $2N$ sites and then apply the same parity change. During one list event update both copies of its center simultaneously. Their neighborhoods do not require either center as input to the other. The duplicated physical states evolve exactly as before.
+\[
+ M=\begin{cases}N&N\text{ even},\\2N&N\text{ odd}.\end{cases}
+\]
+The resulting ring of length $M$ evolves by a fixed word of $W$ layers per drive period. Every layer updates an independent set of centers. Each output depends monotonically on at most its old value and its two neighbors. One may insert identity layers, for example if the lists are empty.
+
+\subt{Comparing different drive cycles}
+Let $X_t$ be the transformed state just before layer $t$ on a periodic orbit, extended to all integer times. Assume $p>1$, so $X_{t+pW}=X_t$. At each phase the $p$ states are distinct. A collision would propagate forward to a collision at the initial phase, contradicting minimality. They are also pairwise incomparable. An order relation for a shift of $k$ periods propagates by order preservation to the next such pair, giving a cyclic chain of inequalities and hence equality.
+\page{3 \quad Signed discrepancies and winding}
+Fix a positive integer $k$ with $p\nmid k$. At $(t,i)$ mark a plus if
+\[
+ (X_t(i),X_{t+kW}(i))=(1,0)
+\]
+and a minus for $(0,1)$. Both signs occur at every layer by incomparability. Each mark at time $t+1$ has a predecessor of its own sign at time $t$. For a site outside the updated set use the same site. At an updated center some input must have had the same sign, by monotonicity of the local map.
+
+Take time modulo $pW$ and space modulo $M$. For each sign, following predecessors on this finite graph eventually gives a closed walk. Lift a repeating walk in increasing time to positions $f(t)\in\mathbb Z$ by using steps in $\{-1,0,1\}$. This defines a path for all integer times, with periodic increments and
+\[
+ f(t+T)=f(t)+D,\qquad T\in pW\mathbb N,\qquad D\in M\mathbb Z .
+\]
+Its velocity in turns per drive period is $\nu=DW/(TM)$.
+
+\subt{Why the velocity is shared}
+Two lifted paths that never meet cannot exchange order. The only way to do so without meeting would be to swap adjacent sites in one step, requiring adjacent updated centers. The argument also works for paths shifted in time by a whole number of drive periods, since the centers are fixed by the layer index modulo $W$.
+
+Any plus path and any minus path, even for different shifts $k$, cannot meet modulo $M$. The underlying $X_t(i)$ would have to take both values. Trap one between consecutive horizontal translates of the other by multiples of $M$. Their distance stays bounded, so their velocities agree. Comparison to a path of the opposite sign therefore gives a common velocity for all these walks. Write it in lowest terms as $\nu=a/b$ with $b>0$.
+
+\subt{Why the denominator contains the period}
+A plus path for $k$ cannot meet its own translate $f(t+kW)$ modulo $M$. At such a meeting $X_{t+kW}$ at that site would be both zero and one. For any integer $h>0$, averaging the increments over their period yields
+\[
+ \frac1T\sum_{t=0}^{T-1}\big(f(t+hW)-f(t)\big)=Mh\,a/b .
+\]
+If $p\nmid b$, use $k=h=b$. The differences would stay strictly on one side of $Ma$ by the order argument, contradicting their mean. Hence $p\mid b$.
+
+\page{4 \quad A bound at every phase}
+For $p>1$ we have $b\ge2$. Choose $k>0$ with $ka=1+qb$ for an integer $q$. Since $p\mid b$ and $\gcd(k,b)=1$, the shift is admissible. Choose a plus path for this $k$. The differences
+\[
+ \delta(t)=f(t+kW)-qM-f(t)
+\]
+have mean $M/b$. They never vanish, and order cannot reverse. Thus every $\delta(t)$ is a positive integer.
+
+Let $V_t$ be the sites whose values vary across the $p$ states at phase $t\bmod W$ on the transformed ring. For each fixed $t$ the sequence
+\[
+ r_j=f(t+jkW)-jqM,\qquad j=0,1,\ldots
+\]
+is strictly increasing, and every residue $r_j\bmod M$ lies in $V_t$ by the marked discrepancy there. Periodic increments give $f(t)=Mat/(bW)+O(1)$ and hence $r_j=jM/b+O(1)$ at fixed $t$. Counting allowed integers between $r_0$ and $r_J$ gives
+\[
+ J+1\le |V_t|\big((r_J-r_0)/M+1\big).
+\]
+Letting $J$ grow proves $p\le b\le |V_t|$ at every phase.
+
+If $b=M$, the mean of $\delta$ is one, so $\delta(t)=1$ always. Then $r_j=f(t)+j$ for every $j$. These translates thus cover every site at each layer and move by the same step. Any nonzero step requires every center to update in that layer. This contradicts independence. A stationary path has $b=1$, also impossible. We conclude that $p<M$. At a reversal $|V_t|$ equals the number of varying physical sites, doubled for odd $N$.
+
+\subt{Cutting the ring}
+On an open chain the parity change works without doubling. Even during a transient compare states one period apart. If they differ at times $NW$ and $(N+1)W$, trace one sign backwards from $NW$ to time zero by the same predecessor rule. On the overlap the path and its $W$-translate never meet and never change order. Its positions at $0,W,\ldots,NW$ are then strictly ordered, impossible on $N$ sites. The state at the initial phase is therefore fixed under the return map after at most $N$ periods. This assertion concerns convergence under repeated cycling, a weaker property than return point memory for arbitrary nested reversals.
+\page{5 \quad Two cells and a transported bit}
+Concatenate any cyclic list of $m\ge1$ cells, of lengths $L_j\in\{4,5\}$. The last right edge in a cell connects to the first site of the next one, including at the seam. Use the following nominal values.
+\begin{center}
+\begin{tabular}{clrrrrr}
+\toprule
+$L$ & parameter & 1&2&3&4&5\\\midrule
+4 & right edge &100&12&12&36&\\
+  & rising offset & $-173$&$-116$&$-20$&$-52$&\\
+  & falling offset & $-44$&$-40$&$-48$&$-52$&\\\midrule
+5 & right edge &16&53&28&37&36\\
+  & rising offset &$-88$&$-76$&$-77$&$-73$&$-77$\\
+  & falling offset &$-44$&$-65$&$-97$&$-101$&$-77$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The following rules hold after any generic perturbation of each edge and offset by less than $1/2$ in absolute value. For an explicit integer instance multiply everything by $4(N+1)$ and then add $i+1$ to both offsets at global site $i$, indexed from zero. Dividing back gives admissible perturbations. Distinct positive residues exclude both zero values and cross-site ties.
+
+\subt{Encoding at two reversals}
+Use $b_j$ for the bit in cell $j$. The displayed vectors give physical states at the lower reversal and their physical complements at the upper reversal, padded to length $L_j$:
+\[
+ B(b_j)=(b_j,1-b_j,0,0,\ldots),\qquad
+ A(b_j)=(0,0,1-b_j,0,\ldots).
+\]
+A rising sweep takes the low code $B(b)$ to the high code $A(b)$, with the coordinate change included. A falling sweep takes $A(b)$ to $B(b')$, where
+\[
+ b'_{j+1}= b_j\mathbin{\mathrm{XOR}}(L_j\bmod2).
+\]
+A separate first rise from the all-zero physical state reaches $A(\mathbf1)$, with every physical site active. We certify these three claims on the next two pages.
+
+\subt{An example of local timing}
+In a four-site cell with bit one, sites two, three and four are initially inactive on the rise. Site three fires at $-20$. Site two initially sees $-116+100=-16$, delayed to $-4$ by site three. The next cell's first site is active by $-20$, so site four also fires at nominal time $-4$. These equal times at nonadjacent sites can be split in either order.
+
+\page{6 \quad A local timing certificate}
+For the current cell let $x$ be its bit, $r$ the previous length, $y$ the previous bit XOR the parity of $r$, and $z$ the next bit. Use $\ast$ for initially active in the half-sweep coordinates and $\circ$ for remaining inactive. Other entries give nominal times of switching to active. The shorthand $[a,b]_v$ selects $a$ when $v=0$ and $b$ when $v=1$.
+
+\subt{Rise from the low code}
+Set $F_4=-73+36[r=5]$, $F_5=-72+36[r=5]$, where here $[r=5]$ is an indicator.
+\begin{center}
+\begin{tabular}{ccrrrrr}
+\toprule
+$L$ & $x$ & 1&2&3&4&5\\\midrule
+4&0&$F_4$&$\ast$&$\circ$&$-16$&\\
+4&1&$\ast$&$-4$&$-20$&$-4$&\\
+5&0&$F_5$&$\ast$&$\circ$&$[-36,-73]_z$&$[-77,-4]_z$\\
+5&1&$\ast$&$-7$&$-77$&$[-8,-45]_z$&$[-77,-4]_z$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subt{Fall from the high code}
+Set $G=[-44,\circ]_y$. The first two columns of site times now leave exactly the indicated low code after complementation.
+\begin{center}
+\begin{tabular}{ccrrrrr}
+\toprule
+$L$ & $x$ & 1&2&3&4&5\\\midrule
+4&0&$G$&$[\circ,-28]_y$&$\ast$&$-4$&\\
+4&1&$G$&$[\circ,-40]_y$&$[-36,-24]_y$&$-52$&\\
+5&0&$G$&$[\circ,-12]_y$&$\ast$&$-36$&$-77$\\
+5&1&$G$&$[\circ,-12]_y$&$-69$&$-101$&$-4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subt{First rise from saturation}
+All entries are events, independent of the adjacent types.
+\begin{center}
+\begin{tabular}{crrrrr}
+\toprule
+$L$ & 1&2&3&4&5\\\midrule
+4&$-173$&$-4$&$-20$&$-4$&\\
+5&$-88$&$-7$&$-77$&$-45$&$-4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example in the five-site row, site four initially has threshold $-73$. Site three switches at $-77$, raising that threshold to $-45$. The next cell's first site and the fourth site here both inhibit the fifth, whose final threshold is $-77+36+37=-4$.
+
+\page{7 \quad Why finitely many tests suffice}
+Treat $\ast$ as time $-\infty$ and $\circ$ as $+\infty$. For a site with prescribed time $\tau_i\ne-\infty$ form
+\[
+ H_i(v)=a_i+w_{i-1}[\tau_{i-1}<v]+w_i[\tau_{i+1}<v].
+\]
+Apply the following tests to the tables.
+\begin{enumerate}
+\item If $\tau_i$ is finite require $H_i(\tau_i)=\tau_i$ and $-\tau_i\ge4$. Otherwise require $H_i(+\infty)\ge4$.
+\item For each finite adjacent event $v$ require $|\tau_i-v|\ge4$ when $\tau_i$ is finite. If $v<\tau_i$ require $H_i(v)-v\ge4$.
+\end{enumerate}
+Between successive adjacent events the threshold is constant. The tests at their left limits exclude premature firing, and the terminal test fixes the event or excludes firing entirely. Induction in increasing event order thus certifies the full schedule. Equal nominal event times occur only at nonadjacent centers and these updates commute.
+
+\subt{Finite verification details}
+For each of the two encoded sweeps enumerate all $4^5$ words of five pairs $(L,x)$, each from $\{4,5\}\times\{0,1\}$. Write out the rows for cells two through four and apply the tests at every site of cell three, using its actual incoming edge. Check also that $\ast$ and $\circ$ coincide with the start ones and the complemented end ones. The row of a cell uses only the cell and its immediate neighbors, so the tests use no other data. This also covers short rings with repeated cells in a window.
+
+The two sweeps give $2\cdot4^4(2\cdot4+2\cdot5)=9216$ site visits, including initially active sites. The first rise uses $2^3$ length triples and 36 site visits. The minimum tested gap in each batch is four. The files \texttt{local.py} and \texttt{saturation.py} implement these finite substitutions.
+
+\subt{Robustness}
+For each finite event recompute its time from the perturbed parameters using the prescribed earlier neighbors. The time changes by less than $3/2$, with no recursive amplification since only the order at adjacent sites enters. Thus adjacent event orders are preserved and the equalities remain true. Every strict comparison loses less than three units. The same tests with positive slack apply, even if the relative order of distant events changes. The open intervals have a width independent of the ring size.
+\page{8 \quad From preparation to a macroscopic signal}
+Take $m-1$ four-site cells followed by one five-site cell. Thus $N=4m+1$. Write $b(j)$ for the bits describing the high code at upper reversal $j$. The first rise gives $b(0)=\mathbf1$. The next fall and rise act as
+\[
+ (b_1,\ldots,b_m)\longmapsto(1-b_m,b_1,\ldots,b_{m-1}).
+\]
+During the first $m$ steps an initial block of zeros grows one bit at a time. During the next $m$ steps ones grow back from the same end. Each zero costs exactly one active site at the high reversal. Therefore
+\[
+ C_j=N-\min\{j,2m-j\}\quad(0\le j\le 2m),\qquad C_{j+2m}=C_j.
+\]
+The maximum occurs just once modulo $2m$, proving minimality, including for $m=1$. The magnetization range is $2m$ in units where a single site contributes $\pm1$. Exactly $m$ physical sites vary at the upper phase, so the lifted bound $p\le 2m$ at this phase is attained. The lower code always has weight $m$, starting at the first return.
+
+For a general cyclic arrangement the encoded map is a permutation. After $m$ returns it either complements all the bits or leaves them all unchanged, according to the parity of the number of five-site cells. If that number is odd and $m$ is a power of two, each encoded configuration has least return period $2m$ since any proper divisor of $2m$ divides $m$. This last statement concerns configurations. Access from saturation and period of a projection require separate checks.
+
+\subt{A long transient without closure}
+For comparison, take $m$ four-site cells on an open chain, omit the closing edge and replace the last rising offset by $-16$. At the first cell use $r=4$ and $y=0$. In the last cell change only the final falling time for $x=0$ from $-4$ to $-40$. The missing left edge contributes zero at the first site, giving $-73$ on the rise for $x=0$ and $-44$ on the fall. The last site on the rise has threshold $-16$ or $-4$ at firing. On the fall it has $-40$ when site three starts active and $-52$ otherwise. In the former case site three cannot be affected and in the latter case the timing is unchanged. These give the same positive margins as before or larger minimum slack.
+
+The low code thus shifts in a zero from the left each period. Starting at the low code of all ones gives exactly $m$ periods to reach a fixed point. This example allows a prescribed initial configuration.
+
+\page{9 \quad What limits a traveling defect?}
+One tempting way to make a long period is to move a single defect around an otherwise alternating odd ring. Consider the additional restrictions
+\[
+ u_i+w_{i-1}+w_i>0,\qquad d_i+w_{i-1}+w_i>0\qquad\text{for every }i.
+\]
+A site with both neighbors active in half-sweep coordinates then cannot fire.
+
+\subt{A restricted obstruction}
+Suppose the state at a reversal has just one equal-neighbor bond. On a rise only the endpoints of a $00$ defect can move, and once one moves, the other has two active neighbors. The result has a single $11$ defect displaced by one bond. The fall has the complementary rule. A half that cannot move when the matching defect is present traps the state, since the opposite half cannot move that defect either.
+
+Consequently on a nonconstant periodic orbit of this type each low reversal has a $00$ defect and each high reversal a $11$ defect. The displacement in a full period must be $+2$ or $-2$, since zero returns the identical configuration. A reversal of direction between consecutive displacements would use the same intermediate $11$ bond twice. That bond uniquely fixes the intermediate configuration on an odd alternating background, hence the following low state, contradicting the reversal.
+
+Since $N$ is odd, a constant direction would visit every possible $00$ bond. Motion to the right requires, for each bond $(i,i+1)$,
+\[
+ u_{i+1}+w_{i+1}<u_i+w_{i-1}.
+\]
+These strict inequalities sum to an impossibility. Motion to the left reverses them all and gives the same contradiction. This rules out the proposed orbit under the stated restrictions.
+
+\subt{Why the gap remains}
+The winding proof uses only signs, locality and a fixed update word. It does not quantify how many sites the reciprocal additive thresholds require to transmit one phase difference. The defect obstruction uses reciprocity but assumes a special background. The cells use multiple adjacent active sites and a much less restricted timing mechanism. Neither argument rules out denser transport or an altogether different shape of the magnetization trace.
+
+For a sharp answer one needs an upper bound uniform in offsets and edge strengths and matching lower bounds on an unbounded sequence of sizes. Both need only match to $o(N)$ in period. A proof covering all starts on the upper side would suffice. On the lower side the required preparation and the least period of the actual readout matter.
+
+\page{10 \quad Scope and reproducibility}
+\subt{Related physical models}
+\begin{enumerate}
+\item C.\ M.\ Meulblok and M.\ van Hecke, \href{https://arxiv.org/abs/2505.09517v1}{Transients and multiperiodic responses: a hierarchy of material bits}. See the supplementary threshold model (S1) and Table SI comparing realizable small systems with symmetric and asymmetric interactions. Here the edge signs, graph, initialization and readout are all prescribed.
+\item M.\ Teunisse and M.\ van Hecke, \href{https://arxiv.org/abs/2512.15449v1}{Interacting Hysterons with Asymptotically Small or Large Spans}. See the pairwise threshold law and the discussion of large spans with purely negative couplings. This gives the physical regime of the two one-directional sweeps.
+\item J.\ M.\ Deutsch and O.\ Narayan, \href{https://arxiv.org/abs/cond-mat/0301083v1}{Subharmonics and Aperiodicity in Hysteresis Loops}. See the spin-glass multicycles and discussion of one dimension. Single-spin dynamics there differs from our separated relay thresholds.
+\item J.\ M.\ Deutsch, A.\ Dhar and O.\ Narayan, \href{https://arxiv.org/abs/cond-mat/0310484v1}{Return to return point memory}. Their study of antiferromagnetic chains highlights the importance of the preparation. Closure of a repeatedly driven minor loop here places no requirement on arbitrary field histories.
+\end{enumerate}
+These are sources for context. We have not located the extremal question or a sharp solution in them. The inequalities in this note are proposed for independent review.
+
+\subt{Checking the results}
+Run \texttt{sh run.sh} from the archive. The two local checks certify the tables for arbitrary sizes. The integer replay in \texttt{ring.py} takes a proposed periodic start and checks the first exact return. The separate \texttt{saturation.py} run resets the system to zero and measures the eventual period of the count as well as of the lower state. The file \texttt{winding.py} reconstructs sample paths, and \texttt{checks.py} includes negative controls. These finite experiments supplement the argument on arbitrary rings.
+
+Every finite generic parameter choice can be replaced by rational data preserving the full local event ordering, since the constraints are finitely many strict inequalities once unnecessary within-site ties are broken. A common positive scale then gives integer data. No bounded search over those integers is assumed.
+
+\subt{Credits}
+Xinglang Zhang and Zhiqing Cui contributed equally as proposers. OpenAI Codex (gpt-6.3-astra high) assisted with research, derivation, computation and presentation. See the archive for the verification record and licenses.
+\end{document}
